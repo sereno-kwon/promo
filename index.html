@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rubi Supply Promo</title>
+<meta name="description" content="루비서플라이 거래처 프로모션. 진행 중인 프로모션, 프리오더, 런칭 예정 브랜드를 한곳에서 봅니다.">
+<!-- 거래처 조건이 담기는 페이지라 검색엔진에는 올리지 않음. 검색에 노출하려면 이 줄을 지우고 README 의 검색 최적화 항목을 따름 -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://promo.rubisupply.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rubi Supply">
+<meta property="og:title" content="Rubi Supply Promo">
+<meta property="og:description" content="루비서플라이 거래처 프로모션. 진행 중인 프로모션, 프리오더, 런칭 예정 브랜드를 한곳에서 봅니다.">
+<meta property="og:url" content="https://promo.rubisupply.com/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#101114">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 5h14l6 8-13 15L3 13z' fill='%233a3b40'/%3E%3Cpath d='M3 13h26M9 5l7 23 7-23' fill='none' stroke='%23fff' stroke-opacity='.45' stroke-width='1.4'/%3E%3C/svg%3E">
+<script>try{var t=JSON.parse(localStorage.getItem('promo.text.v1')||'{}').theme;if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="/assets/rubi-type.css?v=20261209a">
+<link rel="stylesheet" href="/assets/common.css?v=20261209a">
+<link rel="stylesheet" href="/assets/text.css?v=20261209a">
+</head>
+<body>
+
+<!-- 텍스트 화면: 목록이 곧 인터페이스. 입력하면 걸러지고, 방향키로 고르고, Enter로 연다 -->
+<header class="top">
+  <a class="brand" href="/" id="home" aria-label="Rubi Supply Promo 처음으로"><span class="gem"></span><span class="wm">Rubi Supply</span><span class="sub">Promo</span></a>
+  <nav class="top-r">
+    <a class="top-btn" id="btnTel" href="tel:025168465">02-516-8465</a>
+    <a class="top-btn" id="btnKakao" href="https://pf.kakao.com/_NFnBj/chat" target="_blank" rel="noopener">카카오톡</a>
+    <button class="top-btn" id="btnSettings">설정</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="cmd">
+    <div class="crumb" id="crumb"></div>
+    <label class="prompt">
+      <span class="slash" aria-hidden="true">/</span>
+      <input id="q" type="text" placeholder="브랜드나 프로모션 찾기" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="프로모션 찾기" aria-controls="list">
+    </label>
+    <p class="keys"><span><kbd>↑</kbd><kbd>↓</kbd> 고르기</span><span><kbd>Enter</kbd> 열기</span><span><kbd>1</kbd>–<kbd id="kMax">9</kbd> 바로 열기</span><span><kbd>Esc</kbd> 뒤로</span></p>
+    <p class="recent hidden" id="recent"></p>
+    <div class="list" id="list" role="listbox" aria-label="프로모션 목록">
+      <noscript>
+        <h2 class="sec-h"><span>Promo</span></h2>
+        <p class="empty">이 페이지는 자바스크립트를 켜야 보입니다. 프로모션 문의는 02-516-8465 또는 루비서플라이 카카오톡 채널로 해 주세요.</p>
+      </noscript>
+    </div>
+  </section>
+
+  <aside class="side" aria-label="오늘">
+    <div class="today">
+      <p class="kicker">Today</p>
+      <p class="clock" id="clock"></p>
+      <p class="date" id="date"></p>
+      <p class="hours">루비서플라이 거래처 프로모션</p>
+    </div>
+    <!-- 마감이 가까운 진행 중 프로모션 (config.js DUE_DAYS 일 안) -->
+    <div class="checks hidden" id="due" aria-label="마감 임박"></div>
+    <!-- 시작 예정 프로모션 -->
+    <div class="checks hidden" id="next" aria-label="시작 예정"></div>
+    <!-- 문의 -->
+    <div class="checks" id="contact" aria-label="문의">
+      <p class="kicker">Contact</p>
+      <a class="cs-row" href="tel:025168465"><span class="nm">거래처 문의</span><span class="ct">02-516-8465</span></a>
+      <a class="cs-row" href="https://pf.kakao.com/_NFnBj/chat" target="_blank" rel="noopener"><span class="nm">카카오톡 채널</span><span class="ct">↗</span></a>
+      <a class="cs-row" href="https://rubisupply.com/" target="_blank" rel="noopener"><span class="nm">rubisupply.com</span><span class="ct">↗</span></a>
+    </div>
+  </aside>
+</main>
+
+<!-- 포털 안에서 여는 화면 (프로모션 상세, 설정) -->
+<section class="panel hidden" id="panel" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+  <header class="p-bar">
+    <button class="p-back" id="pBack" aria-label="목록으로"><svg class="i"><use href="#i-back"/></svg></button>
+    <div class="p-ttl"><span class="p-crumb" id="pCrumb"></span><h1 id="pTitle"></h1></div>
+    <button class="p-btn hidden" id="pCopy">링크 복사</button>
+    <button class="p-btn" id="pClose">닫기 <kbd>Esc</kbd></button>
+  </header>
+  <div class="p-body" id="pBody"></div>
+</section>
+
+<div class="ctx hidden" id="ctx" role="menu"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></symbol>
+</svg>
+
+<script src="/config.js?v=20261209a"></script>
+<script src="/promos.js?v=20261209a"></script>
+<script src="/assets/shell.js?v=20261209a"></script>
+</body>
+</html>
